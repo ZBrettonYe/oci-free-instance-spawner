@@ -95,6 +95,17 @@ ssh -i <你的私钥路径> ubuntu@<公网IP>     # Ubuntu 默认用户 ubuntu
 | `OCI_SUBNET_ID` | 已有的 ap-mumbai-1 子网 | 必须与实例同区域；换子网改这里 |
 | `OCI_AVAILABILITY_DOMAIN` | 空 | 空 = 遍历所有 AD；填全名 = 只尝试该 AD（E2.1.Micro 需选 Always Free Eligible 的 AD，一般就是 AD-1） |
 
+## 排错
+
+| 日志现象 | 原因 / 处理 |
+|---|---|
+| `Out of host capacity` / `Out of capacity` | 正常，本次没抢到，等下一轮定时任务 |
+| `Too many requests for the tenant` | 触发 OCI 限流，脚本会按 `TOO_MANY_REQUESTS_TIME_WAIT` 等待；也可把 cron 间隔调大 |
+| `not eligible for Always Free` / `shape is not supported` 等非容量错误 | 当前尝试的 AD 不支持 E2.1.Micro，把 `OCI_AVAILABILITY_DOMAIN` 设为 Always Free Eligible 的 AD 全名（一般是 AD-1） |
+| `Private key file does not exist` / `401 NotAuthenticated` | 检查 `OCI_PRIVATE_KEY` 是否为完整 PEM（含 BEGIN/END 行）、`OCI_KEY_FINGERPRINT` 是否匹配 |
+| `Invalid ssh public key` | `OCI_SSH_PUBLIC_KEY` 必须是单行完整公钥，不能有换行 |
+| `Cannot assign public IP` 类错误 | 子网是私有子网，换公有子网或把 `src/OciApi.php` 的 `assignPublicIp` 改回 `false` |
+
 ## 注意事项
 
 - 私钥、SSH 私钥、`.env` 都不要提交进仓库；本仓库 `.gitignore` 已忽略 `vendor/`、`.env`、`*.pem`。
