@@ -55,7 +55,7 @@ jobs:
           OCI_SHAPE: VM.Standard.E2.1.Micro
           OCI_OCPUS: "1"
           OCI_MEMORY_IN_GBS: "1"
-          OCI_MAX_INSTANCES: "1"
+          OCI_MAX_INSTANCES: "2"
           OCI_SUBNET_ID: ocid1.subnet.oc1.ap-mumbai-1.aaaaaaaapbgqohn47qd4omkrgmaew24kvjjlvggpmjtsmwedlgamms4x4lkq
           TOO_MANY_REQUESTS_TIME_WAIT: "600"
           # ---- 以下来自仓库 Secrets ----
