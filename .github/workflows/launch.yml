@@ -1,10 +1,14 @@
 name: OCI Launch Retry
 
 on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
   schedule:
-    # 每 10 分钟尝试一次，错开整十分钟边界以减少高峰排队
-    - cron: '3,13,23,33,43,53 * * * *'
-  workflow_dispatch:
+   - cron: '*/5 * * * *'
 
 concurrency:
   group: oci-launch-retry
