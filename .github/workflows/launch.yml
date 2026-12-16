@@ -8,7 +8,9 @@ on:
     branches:
       - main
   schedule:
-   - cron: '*/5 * * * *'
+    # 每 4 分钟触发一次，错开整点（1,5,9,...,57 分）
+    - cron: '1-59/4 * * * *'
+  workflow_dispatch:
 
 concurrency:
   group: oci-launch-retry
